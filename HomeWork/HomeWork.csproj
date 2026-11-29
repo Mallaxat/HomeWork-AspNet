@@ -4,13 +4,24 @@
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
+        <StaticWebAssetEndpointExclusionPattern>$(StaticWebAssetEndpointExclusionPattern);index.html;site.css;site.js;images/**</StaticWebAssetEndpointExclusionPattern>
     </PropertyGroup>
 
     <ItemGroup>
+      <Content Include="Public/**/*" Link="wwwroot/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
       <Folder Include="Controllers\" />
       <Folder Include="Models\" />
       <Folder Include="Pages\" />
       <Folder Include="Repository\" />
     </ItemGroup>
+
+    <!-- В опубликованном приложении профиль Task_2 читает ресурсы из Public. -->
+    <Target Name="PublishTask2ToPublic" AfterTargets="Publish">
+      <ItemGroup>
+        <Task2Asset Include="$(PublishDir)wwwroot/Task_2/**/*" />
+      </ItemGroup>
+      <Move SourceFiles="@(Task2Asset)"
+            DestinationFiles="@(Task2Asset->'$(PublishDir)Public/Task_2/%(RecursiveDir)%(Filename)%(Extension)')" />
+    </Target>
 
 </Project>

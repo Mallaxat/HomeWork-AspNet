@@ -1,6 +1,43 @@
-@HomeWork_HostAddress = http://localhost:5168
+@host = http://localhost:5168
 
-GET {{HomeWork_HostAddress}}/weatherforecast/
-Accept: application/json
+### Task_1. Профиль Task_1 вернёт 200, Task_1_Reversed вернёт 404
+GET {{host}}/
 
-###
+### Task_1. Прямой URL работает в обоих профилях
+GET {{host}}/index.html
+
+### Task_1. CSS
+GET {{host}}/site.css
+
+### Task_1. JavaScript
+GET {{host}}/site.js
+
+### Task_1. Изображение
+GET {{host}}/images/sun.png
+
+### Task_2. Страница через MapStaticAssets, профиль Task_2
+GET {{host}}/Task_2/index.html
+
+### Task_2. CSS
+GET {{host}}/Task_2/site.css
+
+### Task_2. JavaScript
+GET {{host}}/Task_2/site.js
+
+### Task_2. Изображение
+GET {{host}}/Task_2/images/moon.png
+
+### Task_3. Страница с файлами из внешнего каталога, любой профиль
+GET {{host}}/Task_3
+
+### Task_3. TXT, ожидается 200
+GET {{host}}/shared/readme.txt
+
+### Task_3. JSON, ожидается 200
+GET {{host}}/shared/sample.json
+
+### Task_3. Несуществующий файл, ожидается 404
+GET {{host}}/shared/missing.txt
+
+### Task_3. Файл без префикса /shared, ожидается 404
+GET {{host}}/readme.txt
