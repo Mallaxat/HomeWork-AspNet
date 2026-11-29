@@ -1,6 +1,4 @@
 @HomeWork_HostAddress = http://localhost:5168
 
-GET {{HomeWork_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
+### Task 3: IConfiguration и IOptions<ApplicationOptions>
+GET {{HomeWork_HostAddress}}/Task_3

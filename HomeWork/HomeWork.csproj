@@ -7,8 +7,8 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <None Update="Conf/appsettings.yml" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
       <Folder Include="Controllers\" />
-      <Folder Include="Interface\" />
       <Folder Include="Pages\" />
       <Folder Include="Repository\" />
     </ItemGroup>

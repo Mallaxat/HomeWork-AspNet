@@ -1,6 +1,23 @@
-using System.Linq.Expressions;
 using HomeWork.Models;
+using Microsoft.Extensions.Options;
 var builder = WebApplication.CreateBuilder(args);
+const string yamlPath = "Conf/appsettings.yml";
+
+try
+{
+    builder.Configuration.AddYamlFile(yamlPath, optional: false);
+}
+catch (FileNotFoundException)
+{
+    Console.Error.WriteLine($"Не найден обязательный файл YML: {yamlPath}");
+    return 1;
+}
+catch (InvalidDataException exception) when (exception.InnerException is FormatException formatError)
+{
+    Console.Error.WriteLine($"{yamlPath}: {formatError.Message}");
+    return 1;
+}
+
 //регистрируем класс-конфигуратор в DI контейнер
 builder.Services.Configure<ApplicationOptions>(builder.Configuration.GetSection("Application"));
 //Валидация и проверки 
@@ -31,4 +48,16 @@ app.MapGet("/Task_2", (ApplicationInfoService serv) =>
 });
 
 
+app.MapGet("/Task_3", (IConfiguration configuration, IOptions<ApplicationOptions> options) => new
+{
+    Configuration = new
+    {
+        Name = configuration["Application:Name"],
+        Version = configuration["Application:Version"],
+        MaxItems = configuration.GetValue<int>("Application:MaxItems")
+    },
+    Options = options.Value
+});
+
 app.Run();
+return 0;

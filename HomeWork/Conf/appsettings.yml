@@ -1,0 +1,10 @@
+﻿Application:
+  Name: "Programm_1"
+  Version: "12"
+  MaxItems: 100
+
+Features:
+  EnableLogging: true
+  EnableCaching: false
+  EnableNotifications: true
+  EnableAuthentication: false
