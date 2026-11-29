@@ -1,0 +1,35 @@
+body {
+    margin: 0;
+    background: #f3f7f6;
+    color: #172a25;
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+    max-width: 42rem;
+    margin: 3rem auto;
+    padding: 0 1rem;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+button {
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+output {
+    margin-left: 0.5rem;
+}
