@@ -1,23 +1,29 @@
 ﻿using HomeWork.Db;
+using HomeWork.DTO;
+using HomeWork.Mapper;
 using HomeWork.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace HomeWork.Repository;
 
 public class EfBookRepository(AppDbContext context):IBookRepository
 {
-    public async Task<List<Book>> GetAll()
+    public async Task<List<BookDto>> GetAll()
     {
-        return await context.Books.ToListAsync();
+        var books= await context.Books.ToListAsync();
+        return books.Select(x => x.ToBookDto()).ToList();
     }
 
-    public async Task<Book?> GetById(int id)
+    public async Task<BookDto?> GetById(int id)
     {
-        return await context.Books.FindAsync(id);
+        //Важно, мы сначала получаем книгу, а потом эту книгу делаем моделью
+        return (await context.Books.FindAsync(id))?.ToBookDto();
     }
 
-    public async Task<Book> Add(Book book)
+    public async Task<Book> Add(BookCreateDto _book)
     {
+        var book = _book.ToBook();
         await context.Books.AddAsync(book);
         await context.SaveChangesAsync();
         return book;
