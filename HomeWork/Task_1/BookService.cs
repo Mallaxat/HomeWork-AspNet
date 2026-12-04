@@ -28,7 +28,7 @@ public class BookService(BookDb db, IDistributedCache cache, ILogger<BookService
             await cache.SetStringAsync(key, JsonSerializer.Serialize(value), new DistributedCacheEntryOptions
             {
                 AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5),
-                // Чтение продлевает скользящий срок, но только до абсолютного предела.
+                // Чтение продлевает скользящий срок
                 SlidingExpiration = TimeSpan.FromMinutes(1)
             }, ct);
         }

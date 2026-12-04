@@ -5,8 +5,8 @@ namespace HomeWork.Task_3;
 
 public class BookService(BookDb db, ICacheStrategy cache)
 {
-    // Тег объединяет список и карточки для общей инвалидации.
-    private const string CatalogTag = "dz10:3:catalog";
+
+    private const string CatalogTag = "Task:3";
 
     public Task<List<Book>> List(CancellationToken ct) =>
         cache.GetOrCreateAsync<List<Book>>("task3:books", async token => await db.Books.ToListAsync(token),
@@ -50,9 +50,9 @@ public class BookService(BookDb db, ICacheStrategy cache)
     private async Task Save(Book book, CancellationToken ct)
     {
         await db.SaveChangesAsync(ct);
-        // После записи завершаем сброс даже при отключении клиента.
+
         await cache.InvalidateAsync($"task3:books:{book.Id}", CancellationToken.None);
-        // Записи с этим тегом считаются устаревшими при следующем чтении.
+
         await cache.InvalidateByTagAsync(CatalogTag, CancellationToken.None);
     }
 }
