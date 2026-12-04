@@ -1,6 +1,42 @@
-@HomeWork_HostAddress = http://localhost:5168
+@urlBase = http://localhost:5080
 
-GET {{HomeWork_HostAddress}}/weatherforecast/
-Accept: application/json
+### Список товаров (Trace, Debug, Information)
+GET {{urlBase}}/products
 
-###
+### Товар найден
+GET {{urlBase}}/products/1
+
+### Некорректный ID (Warning, 400)
+GET {{urlBase}}/products/0
+
+### Товар не найден (Warning, 404)
+GET {{urlBase}}/products/999
+
+### Успешное создание (201)
+POST {{urlBase}}/products
+Content-Type: application/json
+
+{
+  "Id": 0,
+  "Name": "Монитор",
+  "Price": 15000
+}
+
+### Некорректные данные (Warning, 400)
+POST {{urlBase}}/products
+Content-Type: application/json
+
+{
+  "Id": 0,
+  "Name": "",
+  "Price": -100
+}
+
+### Удаление (204)
+DELETE {{urlBase}}/products/2
+
+### Намеренное исключение (Error, 500)
+GET {{urlBase}}/error
+
+### Имитация критического отказа (Critical, 500)
+GET {{urlBase}}/critical
