@@ -4,3 +4,57 @@ GET {{HomeWork_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+### Task_2. Добавить прогноз через HTTP
+POST {{HomeWork_HostAddress}}/weather
+Content-Type: application/json
+
+{
+  "city": "moscow",
+  "date": "2026-12-04",
+  "temperatureC": -4,
+  "summary": "Снег"
+}
+
+### Task_2. Повторять каждые 5 секунд. Через 30 секунд снова будет cache miss
+GET {{HomeWork_HostAddress}}/weather/moscow
+
+### Task_2. После паузы больше 10 секунд проверить cache miss и причину Expired в логе
+GET {{HomeWork_HostAddress}}/weather/moscow
+
+### Task_2. Другой город, которого нет в БД
+GET {{HomeWork_HostAddress}}/weather/unknown-city
+
+### Task_3. До первого POST в новом каталоге ожидается пустой список
+GET {{HomeWork_HostAddress}}/books
+
+### Task_3. Первый POST создаёт таблицу через EF и сохраняет книгу
+POST {{HomeWork_HostAddress}}/books
+Content-Type: application/json
+
+{
+  "name": "Капитанская дочка",
+  "autor": "Александр Пушкин",
+  "count": 3
+}
+
+> {% client.global.set("task3BookId", response.body.id); %}
+
+### Task_3. Проверить список, затем повторить запрос для cache hit
+GET {{HomeWork_HostAddress}}/books
+
+### Task_3. Дважды запросить книгу, чтобы увидеть cache miss и cache hit
+GET {{HomeWork_HostAddress}}/books/{{task3BookId}}
+
+### Task_3. Изменить книгу, затем повторить оба GET и проверить count = 8
+PUT {{HomeWork_HostAddress}}/books/{{task3BookId}}
+Content-Type: application/json
+
+{
+  "name": "Капитанская дочка",
+  "autor": "Александр Пушкин",
+  "count": 8
+}
+
+### Task_3. Удалить книгу, затем проверить список и 404 по id
+DELETE {{HomeWork_HostAddress}}/books/{{task3BookId}}

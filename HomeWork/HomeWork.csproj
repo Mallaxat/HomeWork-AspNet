@@ -8,6 +8,8 @@
 
     <ItemGroup>
       <Folder Include="Controllers\" />
+      <Folder Include="Task_1\" />
+      <Folder Include="Task_2\" />
     </ItemGroup>
 
     <ItemGroup>

@@ -5,6 +5,16 @@ using HomeWork.Mapper;
 using HomeWork.Models;
 using HomeWork.Repository;
 using HomeWork.Services;
+using HomeWork.Task_2.Cache;
+using HomeWork.Task_2.Db;
+using HomeWork.Task_2.Models;
+using HomeWork.Task_2.Repository;
+using HomeWork.Task_2.Services;
+using HomeWork.Task_3.Cache;
+using HomeWork.Task_3.Db;
+using HomeWork.Task_3.Models;
+using HomeWork.Task_3.Repository;
+using HomeWork.Task_3.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,6 +33,29 @@ builder.Services.AddScoped<BookDto>();
 builder.Services.AddScoped<BookCreateDto>();
 builder.Services.AddScoped<BookServ>();
 builder.Services.AddSingleton<MyMemoryCache>();
+builder.Services.AddMemoryCache();
+
+// Task_2
+builder.Services.AddDbContext<WeatherDbContext>(options =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("MySQL")
+        ?? throw new InvalidOperationException("Не задана строка подключения MySQL.");
+    options.UseMySQL(connectionString);
+});
+builder.Services.AddSingleton<WeatherMemoryCache>();
+builder.Services.AddScoped<IWeatherRepository, EfWeatherRepository>();
+builder.Services.AddScoped<WeatherService>();
+
+// Task_3
+builder.Services.AddDbContext<BookCatalogDbContext>(options =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("MySQL")
+        ?? throw new InvalidOperationException("Не задана строка подключения MySQL.");
+    options.UseMySQL(connectionString);
+});
+builder.Services.AddScoped<IBookCatalogRepository, EfBookCatalogRepository>();
+builder.Services.AddSingleton<BookCatalogCache>();
+builder.Services.AddScoped<BookCatalogService>();
 
 var app = builder.Build();
 
@@ -79,5 +112,65 @@ app.MapDelete("/books/delete/{id:int}", async context =>
 
 app.MapGet("/", () => "Hello World!");
 
+
+// Task_2
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<WeatherDbContext>();
+}
+
+app.MapGet("/weather/{city}", async (string city, WeatherService service) =>
+{
+    var forecast = await service.GetByCity(city);
+    return forecast is null ? Results.NotFound() : Results.Ok(forecast);
+});
+
+app.MapPost("/weather", async (WeatherForecast forecast, WeatherService service) =>
+{
+    if (string.IsNullOrWhiteSpace(forecast.City) || forecast.City.Trim().Length > 100 ||
+        forecast.Date == default || forecast.Summary is null || forecast.Summary.Length > 200)
+        return Results.BadRequest("Укажите город, дату и описание до 200 символов.");
+
+    var created = await service.Add(forecast);
+    return created is null
+        ? Results.Conflict("Для этого города уже есть прогноз.")
+        : Results.Created($"/weather/{Uri.EscapeDataString(created.City)}", created);
+});
+
+// Task_3
+// Эти GET-обработчики имеют приоритет на адресах, которые уже используются в Task_1.
+app.MapGet("/books", async (BookCatalogService service) =>
+{
+    return Results.Ok(await service.GetAll());
+}).WithOrder(-1);
+
+app.MapGet("/books/{id:int}", async (int id, BookCatalogService service) =>
+{
+    var book = await service.GetById(id);
+    return book is null ? Results.NotFound() : Results.Ok(book);
+}).WithOrder(-1);
+
+app.MapPost("/books", async (CatalogBookInput dto, BookCatalogService service) =>
+{
+    if (string.IsNullOrWhiteSpace(dto.Name) || string.IsNullOrWhiteSpace(dto.Autor) || dto.Count < 0)
+        return Results.BadRequest("Укажите название, автора и количество от нуля.");
+
+    var book = await service.Add(dto);
+    return Results.Created($"/books/{book.Id}", book);
+});
+
+app.MapPut("/books/{id:int}", async (int id, CatalogBookInput dto, BookCatalogService service) =>
+{
+    if (string.IsNullOrWhiteSpace(dto.Name) || string.IsNullOrWhiteSpace(dto.Autor) || dto.Count < 0)
+        return Results.BadRequest("Укажите название, автора и количество от нуля.");
+
+    var book = await service.Update(id, dto);
+    return book is null ? Results.NotFound() : Results.Ok(book);
+});
+
+app.MapDelete("/books/{id:int}", async (int id, BookCatalogService service) =>
+{
+    return await service.Delete(id) ? Results.NoContent() : Results.NotFound();
+});
 
 app.Run();
