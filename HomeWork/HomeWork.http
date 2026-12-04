@@ -1,6 +1,54 @@
-@HomeWork_HostAddress = http://localhost:5168
+@urlBase = http://localhost:5080
 
-GET {{HomeWork_HostAddress}}/weatherforecast/
-Accept: application/json
+### 1. Items: сравнить ID в теле и заголовке X-Request-Id
+GET {{urlBase}}/
 
-###
+### Новый запрос: ID должен отличаться от предыдущего
+GET {{urlBase}}/info
+
+### 2. Тема по умолчанию: light
+GET {{urlBase}}/theme
+
+### Сохранить dark (в ответе Set-Cookie)
+POST {{urlBase}}/theme/save?theme=dark
+
+### Прочитать dark (клиент отправляет Cookie)
+GET {{urlBase}}/theme
+
+### Некорректная тема: 400
+POST {{urlBase}}/theme/save?theme=blue
+
+### Удалить cookie
+DELETE {{urlBase}}/theme/delete
+
+### Снова light
+GET {{urlBase}}/theme
+
+### 3. Добавить товар 1
+POST {{urlBase}}/cart/add?id=1
+
+### Добавить товар 2
+POST {{urlBase}}/cart/add?id=2
+
+### Корзина: товары 1, 2 (если до этого корзина была пуста)
+GET {{urlBase}}/cart
+
+### Некорректный ID: 400
+POST {{urlBase}}/cart/add?id=0
+
+### Очистить корзину
+DELETE {{urlBase}}/cart/clear
+
+### Корзина пуста, её ID прежний
+GET {{urlBase}}/cart
+
+### Счётчик (в новой сессии 1)
+GET {{urlBase}}/visits
+
+### Счётчик 2 (если сессия ещё активна)
+GET {{urlBase}}/visits
+
+### Проверка двух независимых клиентов: см. команды curl.exe в README.md.
+
+### Проверка IdleTimeout: после минуты без запросов повторить
+GET {{urlBase}}/visits

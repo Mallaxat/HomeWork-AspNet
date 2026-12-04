@@ -4,13 +4,10 @@
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
+        <RootNamespace>asp_lesson_introduction</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="Controllers\" />
-      <Folder Include="Models\" />
-      <Folder Include="Pages\" />
-      <Folder Include="Repository\" />
+      <_ContentIncludedByDefault Remove="Pages\Hello.cshtml" />
     </ItemGroup>
-
 </Project>
