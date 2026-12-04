@@ -1,6 +1,54 @@
-@HomeWork_HostAddress = http://localhost:5168
+@urlBase = http://localhost:5168
 
-GET {{HomeWork_HostAddress}}/weatherforecast/
+### Задание 1. Получить список книг
+GET {{urlBase}}/task1/books
 Accept: application/json
 
-###
+### Получить книгу по ID
+GET {{urlBase}}/task1/books/1
+Accept: application/json
+
+### Удалить из Redis список и карточку книги
+DELETE {{urlBase}}/task1/cache/books/1
+
+### Задание 2. Получить список книг через HybridCache
+GET {{urlBase}}/task2/books
+Accept: application/json
+
+### Получить книгу по ID через HybridCache
+GET {{urlBase}}/task2/books/1
+Accept: application/json
+
+### Задание 3. 
+### Получить список книг
+GET {{urlBase}}/task3/books
+Accept: application/json
+
+### Добавить книгу
+POST {{urlBase}}/task3/books
+Content-Type: application/json
+Accept: application/json
+
+{
+  "Name": "Книга2",
+  "Autor": "Автор2",
+  "Count": 2
+}
+
+### Получить книгу по ID 
+GET {{urlBase}}/task3/books/3
+Accept: application/json
+
+### Обновить книгу по ID 
+PUT {{urlBase}}/task3/books/3
+Content-Type: application/json
+Accept: application/json
+
+{
+  "Name": "Новое название2",
+  "Autor": "Автор2",
+  "Count": 3
+}
+
+### Удалить книгу по ID (подставьте тот же ID)
+DELETE {{urlBase}}/task3/books/3
