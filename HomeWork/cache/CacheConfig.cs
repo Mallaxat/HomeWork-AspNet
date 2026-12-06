@@ -7,12 +7,12 @@ public static class CacheConfig
         service.AddOutputCache(options =>
         {
             //политика для книг фентези
-            options.AddPolicy("Fentesy", policy =>
+            options.AddPolicy("Fantasy", policy =>
             {
                 policy.Expire(TimeSpan.FromSeconds(5));
-                policy.Tag("Fentesy");
+                policy.Tag("Fantasy");
                 //сортировка по фентези книгами
-                policy.SetVaryByQuery("fentesy");
+                policy.SetVaryByQuery("fantasy");
             });
             options.AddPolicy("Detective", policy =>
             {

@@ -2,4 +2,20 @@
 
 GET {{HomeWork_HostAddress}}/health/mysql
 
+
+
 ###
+POST {{HomeWork_HostAddress}}/books
+Content-Type: application/json
+
+{
+  "title": "Ведьмак",
+  "author": "Анджей Сапковский",
+  "year": 1993,
+  "price": 1500,
+  "genre": "Fantasy"
+}
+
+### Получить все книги
+GET {{HomeWork_HostAddress}}/books
+Accept: application/json
