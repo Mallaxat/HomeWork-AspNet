@@ -1,6 +1,5 @@
 @HomeWork_HostAddress = http://localhost:5168
 
-GET {{HomeWork_HostAddress}}/weatherforecast/
-Accept: application/json
+GET {{HomeWork_HostAddress}}/health/mysql
 
 ###
