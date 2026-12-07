@@ -14,7 +14,7 @@ public class EfServiceRepository(AppDbContext context) : IServiceRepository
             .ToListAsync(ct);
     }
 
-    public async Task<Book?> GetByIdAsync(int id, CancellationToken ct)
+    public async Task<Book?> GetByIdAsync(int? id, CancellationToken ct)
     {
         return await context.Books
             .AsNoTracking()
@@ -30,18 +30,19 @@ public class EfServiceRepository(AppDbContext context) : IServiceRepository
         return book;
     }
 
-    public async Task<bool> DeleteAsync(int id, CancellationToken ct)
+    public async Task<DTOBook> DeleteAsync(int? id, CancellationToken ct)
     {
+        if (id is null) return null;
         var book = await context.Books.FindAsync([id], ct);
 
         if (book is null)
-            return false;
+            return null;
 
         context.Books.Remove(book);
 
         await context.SaveChangesAsync(ct);
 
-        return true;
+        return book.ToDto();
     }
 
     public async Task<List<Book>> GetByGenreAsync(

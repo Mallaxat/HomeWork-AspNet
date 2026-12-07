@@ -7,20 +7,25 @@ public static class CacheConfig
         service.AddOutputCache(options =>
         {
             //политика для книг фентези
-            options.AddPolicy("Fantasy", policy =>
+            options.AddPolicy("FantasyCache", policy =>
             {
                 policy.Expire(TimeSpan.FromSeconds(5));
                 policy.Tag("Fantasy");
                 //сортировка по фентези книгами
                 policy.SetVaryByQuery("fantasy");
             });
-            options.AddPolicy("Detective", policy =>
+            options.AddPolicy("DetectiveCache", policy =>
             {
-                policy.Expire(TimeSpan.FromSeconds(30));
+                policy.Expire(TimeSpan.FromSeconds(10));
                 policy.Tag("Detective");
-                //сортировка по фентези книгами
                 policy.SetVaryByQuery("detective");
             });
+            options.AddBasePolicy( policy =>
+            {
+                policy.Expire(TimeSpan.FromSeconds(15));
+                policy.Tag("Base");
+            });
+            
         });
         return service;
     }

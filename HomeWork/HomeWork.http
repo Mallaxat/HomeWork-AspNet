@@ -9,11 +9,11 @@ POST {{HomeWork_HostAddress}}/books
 Content-Type: application/json
 
 {
-  "title": "Ведьмак",
+  "title": "Ведьмак4",
   "author": "Анджей Сапковский",
   "year": 1993,
   "price": 1500,
-  "genre": "Fantasy"
+  "genre": "Detective"
 }
 
 ### Получить все книги

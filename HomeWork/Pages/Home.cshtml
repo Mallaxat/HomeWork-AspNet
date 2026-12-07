@@ -1,0 +1,14 @@
+﻿@model List<HomeWork.Models.DTOBook>
+
+<h1>Доступные книги</h1>
+<link rel="stylesheet" href="~/Styles/style.css" />
+
+<ul class="book-list">
+    @foreach (var book in Model)
+    {
+        <li class="book-item">
+            <div class="book-title">@book.Id — @book.Title — @book.Genre</div>
+            <div class="book-author">Автор: @book.Author </div>
+        </li>
+    }
+</ul>
