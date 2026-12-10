@@ -1,18 +1,52 @@
-var builder = WebApplication.CreateBuilder(args);
+using asp_lesson_introduction.Checks;
+using asp_lesson_introduction.Data;
+using asp_lesson_introduction.Repositories;
+using asp_lesson_introduction.Services;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 
-// Add services to the container.
+var checkCrud = args.Contains("--check-crud");
+var builder = WebApplication.CreateBuilder(args.Where(arg => arg != "--check-crud").ToArray());
 
-builder.Services.AddControllers();
-builder.Services.AddRazorPages();
+// Для проверки используется отдельная временная БД.
+var connectionString = checkCrud
+    ? new SqliteConnectionStringBuilder
+    {
+        DataSource = Path.Combine(Path.GetTempPath(), $"articles-crud-{Guid.NewGuid():N}.db"),
+        Pooling = false
+    }.ToString()
+    : builder.Configuration.GetConnectionString("DefaultConnection")
+        ?? throw new InvalidOperationException("Не задана строка подключения к БД");
 
-var app = builder.Build();
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(connectionString));
+builder.Services.AddScoped<IArticleRepository, ArticleRepository>();
+builder.Services.AddScoped<IArticleService, ArticleService>();
 
+await using var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+try
+{
+    using (var scope = app.Services.CreateScope())
+    {
+        var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await context.Database.EnsureCreatedAsync();
+    }
 
-app.UseAuthorization();
-
-app.MapControllers();
-app.MapRazorPages();
-
-app.Run();
+    if (checkCrud)
+    {
+        await ArticleCrudCheck.Run(app.Services);
+    }
+    else
+    {
+        await app.RunAsync();
+    }
+}
+finally
+{
+    if (checkCrud)
+    {
+        using var scope = app.Services.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await context.Database.EnsureDeletedAsync();
+    }
+}

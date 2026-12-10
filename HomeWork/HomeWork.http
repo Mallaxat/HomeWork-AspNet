@@ -1,6 +1,4 @@
-@HomeWork_HostAddress = http://localhost:5168
+@urlBase = http://localhost:5080
 
-GET {{HomeWork_HostAddress}}/weatherforecast/
+GET {{urlBase}}/
 Accept: application/json
-
-###
