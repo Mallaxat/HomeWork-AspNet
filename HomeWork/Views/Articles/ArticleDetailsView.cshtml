@@ -1,17 +1,19 @@
-@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-<link rel="stylesheet" href="~/css/site.css" />
-<nav>
-    <a asp-controller="Articles" asp-action="Index">Все статьи</a>
-    <a asp-controller="Articles" asp-action="CreatePage">Новая статья</a>
-</nav>
 @model asp_lesson_introduction.DTO.ArticleDto
-<h1>@Model.Title</h1>
-<p><strong>ID:</strong> @Model.Id</p>
-<p><strong>Автор:</strong> @Model.Author</p>
-<p class="content">@Model.Content</p>
-<p><strong>Создана:</strong> @Model.CreatedAt</p>
-@if (Model.UpdatedAt != null)
-{
-    <p><strong>Обновлена:</strong> @Model.UpdatedAt</p>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Просмотр статьи";
 }
-<a asp-action="EditPage" asp-route-id="@Model.Id">Редактировать</a>
+<div class="panel article-card">
+    <h1>@Model.Title</h1>
+    <p class="muted">Автор: @Model.Author · ID: @Model.Id</p>
+    <p class="article-content">@Model.Content</p>
+    <p class="muted">Создана: @Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</p>
+    @if (Model.UpdatedAt != null)
+    {
+        <p class="muted">Изменена: @Model.UpdatedAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</p>
+    }
+    <div class="actions">
+        <a class="btn btn-primary" asp-action="EditPage" asp-route-id="@Model.Id">Редактировать</a>
+        <a class="btn btn-secondary" asp-action="Index">К списку</a>
+    </div>
+</div>

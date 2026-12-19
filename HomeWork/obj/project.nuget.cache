@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "huVV84PUZXM=",
+  "dgSpecHash": "Me1esgfWbto=",
   "success": true,
   "projectFilePath": "D:\\rider\\HomeWork\\HomeWork\\HomeWork.csproj",
   "expectedPackageFiles": [
@@ -11,11 +11,15 @@
     "C:\\Users\\Алина\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\10.0.16\\microsoft.entityframeworkcore.relational.10.0.16.nupkg.sha512",
     "C:\\Users\\Алина\\.nuget\\packages\\microsoft.entityframeworkcore.sqlite\\10.0.16\\microsoft.entityframeworkcore.sqlite.10.0.16.nupkg.sha512",
     "C:\\Users\\Алина\\.nuget\\packages\\microsoft.entityframeworkcore.sqlite.core\\10.0.16\\microsoft.entityframeworkcore.sqlite.core.10.0.16.nupkg.sha512",
+    "C:\\Users\\Алина\\.nuget\\packages\\microsoft.extensions.caching.hybrid\\10.11.1\\microsoft.extensions.caching.hybrid.10.11.1.nupkg.sha512",
+    "C:\\Users\\Алина\\.nuget\\packages\\microsoft.extensions.caching.stackexchangeredis\\10.0.16\\microsoft.extensions.caching.stackexchangeredis.10.0.16.nupkg.sha512",
     "C:\\Users\\Алина\\.nuget\\packages\\microsoft.extensions.dependencymodel\\10.0.16\\microsoft.extensions.dependencymodel.10.0.16.nupkg.sha512",
+    "C:\\Users\\Алина\\.nuget\\packages\\pipelines.sockets.unofficial\\2.2.8\\pipelines.sockets.unofficial.2.2.8.nupkg.sha512",
     "C:\\Users\\Алина\\.nuget\\packages\\sqlitepclraw.bundle_e_sqlite3\\2.1.14\\sqlitepclraw.bundle_e_sqlite3.2.1.14.nupkg.sha512",
     "C:\\Users\\Алина\\.nuget\\packages\\sqlitepclraw.core\\2.1.14\\sqlitepclraw.core.2.1.14.nupkg.sha512",
     "C:\\Users\\Алина\\.nuget\\packages\\sqlitepclraw.lib.e_sqlite3\\2.1.14\\sqlitepclraw.lib.e_sqlite3.2.1.14.nupkg.sha512",
     "C:\\Users\\Алина\\.nuget\\packages\\sqlitepclraw.provider.e_sqlite3\\2.1.14\\sqlitepclraw.provider.e_sqlite3.2.1.14.nupkg.sha512",
+    "C:\\Users\\Алина\\.nuget\\packages\\stackexchange.redis\\2.7.27\\stackexchange.redis.2.7.27.nupkg.sha512",
     "C:\\Users\\Алина\\.nuget\\packages\\microsoft.netcore.app.ref\\10.0.16\\microsoft.netcore.app.ref.10.0.16.nupkg.sha512",
     "C:\\Users\\Алина\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\10.0.16\\microsoft.windowsdesktop.app.ref.10.0.16.nupkg.sha512",
     "C:\\Users\\Алина\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\10.0.16\\microsoft.aspnetcore.app.ref.10.0.16.nupkg.sha512",

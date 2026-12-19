@@ -38,3 +38,11 @@ build_metadata.AdditionalFiles.CssScope =
 [D:/rider/HomeWork/HomeWork/Views/Articles/ArticleListView.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXJ0aWNsZXNcQXJ0aWNsZUxpc3RWaWV3LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
+
+[D:/rider/HomeWork/HomeWork/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/rider/HomeWork/HomeWork/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

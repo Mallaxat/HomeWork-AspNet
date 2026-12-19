@@ -1,3 +1,5 @@
+using asp_lesson_introduction;
+using Microsoft.AspNetCore.OutputCaching;
 using asp_lesson_introduction.DTO;
 using asp_lesson_introduction.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -9,6 +11,7 @@ namespace asp_lesson_introduction.Controllers;
 public class ArticlesApiController(IArticleService service) : ControllerBase
 {
     [HttpGet]
+    [OutputCache(PolicyName = Keys.ListApiPolicy)]
     public async Task<ActionResult<List<ArticleDto>>> ListArticles(CancellationToken ct)
     {
         var articles = await service.ListArticles(ct);
@@ -16,6 +19,7 @@ public class ArticlesApiController(IArticleService service) : ControllerBase
     }
 
     [HttpGet("{id:int}")]
+    [OutputCache(PolicyName = Keys.DetailsApiPolicy)]
     public async Task<ActionResult<ArticleDto>> Details([FromRoute] int id, CancellationToken ct)
     {
         try

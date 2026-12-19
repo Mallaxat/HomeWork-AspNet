@@ -1,3 +1,5 @@
+using asp_lesson_introduction;
+using Microsoft.AspNetCore.OutputCaching;
 using asp_lesson_introduction.DTO;
 using asp_lesson_introduction.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -8,6 +10,7 @@ namespace asp_lesson_introduction.Controllers;
 public class ArticlesController(IArticleService service) : Controller
 {
     [HttpGet]
+    [OutputCache(PolicyName = Keys.ListHtmlPolicy)]
     public async Task<IActionResult> Index(CancellationToken ct)
     {
         var articles = await service.ListArticles(ct);
@@ -15,6 +18,7 @@ public class ArticlesController(IArticleService service) : Controller
     }
 
     [HttpGet("{id:int}")]
+    [OutputCache(PolicyName = Keys.DetailsHtmlPolicy)]
     public async Task<IActionResult> Details([FromRoute] int id, CancellationToken ct)
     {
         try
