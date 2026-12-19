@@ -21,6 +21,7 @@ var connectionString = checkCrud
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(connectionString));
 builder.Services.AddScoped<IArticleRepository, ArticleRepository>();
 builder.Services.AddScoped<IArticleService, ArticleService>();
+builder.Services.AddControllersWithViews();
 
 await using var app = builder.Build();
 
@@ -31,6 +32,10 @@ try
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         await context.Database.EnsureCreatedAsync();
     }
+
+    app.UseStaticFiles();
+    app.MapGet("/", () => Results.Redirect("/articles"));
+    app.MapControllers();
 
     if (checkCrud)
     {

@@ -12,7 +12,7 @@ public static class ArticleCrudCheck
         var id = 0;
         var createdAt = default(DateTime);
 
-        // Каждый вызов получает новый сервис и новый DbContext.
+        // Каждый вызов получает новый сервис 
         async Task WithService(Func<IArticleService, Task> action)
         {
             using var scope = services.CreateScope();
@@ -41,8 +41,7 @@ public static class ArticleCrudCheck
         await WithService(async service =>
         {
             var articles = await service.ListArticles(ct);
-            Check(articles.Count == 1 && articles[0].Id == id,
-                "Получение списка из БД");
+            Check(articles.Count == 1 && articles[0].Id == id,"Получение списка из БД");
 
             var article = await service.GetArticleById(id, ct);
             Check(article.Title == "Первая статья" && article.Content == "Текст первой статьи"
@@ -57,8 +56,7 @@ public static class ArticleCrudCheck
             }, ct);
 
             Check(updated.Id == id && updated.CreatedAt == createdAt
-                && updated.UpdatedAt.HasValue && updated.UpdatedAt.Value >= createdAt,
-                "Обновление статьи без изменения Id и CreatedAt");
+                && updated.UpdatedAt.HasValue && updated.UpdatedAt.Value >= createdAt,"Обновление статьи без изменения Id и CreatedAt");
         });
 
         DateTime? updatedAt = null;
@@ -68,8 +66,7 @@ public static class ArticleCrudCheck
             updatedAt = article.UpdatedAt;
             Check(article.Title == "Новый заголовок" && article.Content == "Новый текст"
                 && article.Author == "Новый автор" && article.Id == id
-                && article.CreatedAt == createdAt && updatedAt.HasValue,
-                "Изменения сохранились в БД");
+                && article.CreatedAt == createdAt && updatedAt.HasValue,"Изменения сохранились в БД");
         });
 
         var invalidDtos = new (string Name, UpdateArticleDto Dto)[]

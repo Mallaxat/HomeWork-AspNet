@@ -1,0 +1,17 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<link rel="stylesheet" href="~/css/site.css" />
+<nav>
+    <a asp-controller="Articles" asp-action="Index">Все статьи</a>
+    <a asp-controller="Articles" asp-action="CreatePage">Новая статья</a>
+</nav>
+@model asp_lesson_introduction.DTO.ArticleDto
+<h1>Редактирование статьи</h1>
+<form asp-controller="Articles" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="All"></div>
+    <div><label asp-for="Title">Название</label><input asp-for="Title" /></div>
+    <div><label asp-for="Author">Автор</label><input asp-for="Author" /></div>
+    <div><label asp-for="Content">Текст статьи</label><textarea asp-for="Content"></textarea></div>
+    <button type="submit">Сохранить</button>
+    <a asp-action="Index">Отмена</a>
+</form>

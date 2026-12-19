@@ -1,0 +1,17 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<link rel="stylesheet" href="~/css/site.css" />
+<nav>
+    <a asp-controller="Articles" asp-action="Index">Все статьи</a>
+    <a asp-controller="Articles" asp-action="CreatePage">Новая статья</a>
+</nav>
+@model asp_lesson_introduction.DTO.ArticleDto
+<h1>@Model.Title</h1>
+<p><strong>ID:</strong> @Model.Id</p>
+<p><strong>Автор:</strong> @Model.Author</p>
+<p class="content">@Model.Content</p>
+<p><strong>Создана:</strong> @Model.CreatedAt</p>
+@if (Model.UpdatedAt != null)
+{
+    <p><strong>Обновлена:</strong> @Model.UpdatedAt</p>
+}
+<a asp-action="EditPage" asp-route-id="@Model.Id">Редактировать</a>

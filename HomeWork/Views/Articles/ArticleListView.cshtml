@@ -1,0 +1,27 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<link rel="stylesheet" href="~/css/site.css" />
+<nav>
+    <a asp-controller="Articles" asp-action="Index">Все статьи</a>
+    <a asp-controller="Articles" asp-action="CreatePage">Новая статья</a>
+</nav>
+@model List<asp_lesson_introduction.DTO.ArticleDto>
+<h1>Список статей</h1>
+<table>
+    <thead><tr><th>ID</th><th>Название</th><th>Автор</th><th>Действия</th></tr></thead>
+    <tbody>
+    @foreach (var article in Model)
+    {
+        <tr>
+            <td>@article.Id</td>
+            <td><a asp-action="Details" asp-route-id="@article.Id">@article.Title</a></td>
+            <td>@article.Author</td>
+            <td>
+                <a asp-action="EditPage" asp-route-id="@article.Id">Редактировать</a>
+                <form asp-action="Delete" asp-route-id="@article.Id" method="post" class="inline">
+                    <button type="submit">Удалить</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
