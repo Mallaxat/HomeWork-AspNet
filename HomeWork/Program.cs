@@ -1,90 +1,87 @@
-using asp_lesson_introduction;
-using asp_lesson_introduction.Checks;
-using asp_lesson_introduction.Data;
-using asp_lesson_introduction.Repositories;
-using asp_lesson_introduction.Services;
-using Microsoft.Data.Sqlite;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Caching.Hybrid;
+using System.IdentityModel.Tokens.Jwt;
+using System.Net.Mail;
+using System.Security.Claims;
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 
-var checkCrud = args.Contains("--check-crud");
-var builder = WebApplication.CreateBuilder(args.Where(arg => arg != "--check-crud").ToArray());
+var builder = WebApplication.CreateBuilder(args);
 
-// Сохраняем базу данных из предыдущего домашнего задания.
-var connectionString = checkCrud
-    ? new SqliteConnectionStringBuilder
-    {
-        DataSource = Path.Combine(Path.GetTempPath(), $"articles-crud-{Guid.NewGuid():N}.db"),
-        Pooling = false
-    }.ToString()
-    : builder.Configuration.GetConnectionString("DefaultConnection")
-        ?? throw new InvalidOperationException("Не задана строка подключения к БД");
-
-builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(connectionString));
-
-builder.Services.AddStackExchangeRedisCache(options =>
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
 {
-    options.Configuration = builder.Configuration.GetConnectionString("Redis");
-    options.InstanceName = "ArticleService";
-});
-
-builder.Services.AddHybridCache(options =>
-{
-    options.DefaultEntryOptions = new HybridCacheEntryOptions
+    options.TokenValidationParameters = new TokenValidationParameters
     {
-        LocalCacheExpiration = TimeSpan.FromMinutes(2),
-        Expiration = TimeSpan.FromMinutes(10)
+        ValidateIssuer = true,
+        ValidIssuer = builder.Configuration["JWT:Issuer"]!,
+
+        ValidateAudience = true,
+        ValidAudience = builder.Configuration["JWT:Audience"]!,
+
+        ValidateLifetime = true,
+
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new SymmetricSecurityKey(
+            Encoding.UTF8.GetBytes(builder.Configuration["JWT:Key"]!)),
+
+        ClockSkew = TimeSpan.Zero
     };
 });
 
-builder.Services.AddScoped<IArticleRepository, ArticleRepository>();
-builder.Services.AddScoped<IArticleService, ArticleService>();
+builder.Services.AddAuthorization();
 
-builder.Services.AddOutputCache(options =>
+var app = builder.Build();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapPost("/api/auth/token", ([FromBody] TokenRequest request) =>
 {
-    options.AddPolicy(Keys.ListHtmlPolicy, policy => policy
-        .Expire(TimeSpan.FromMinutes(1)).Tag(Keys.ArticleTag));
-    options.AddPolicy(Keys.DetailsHtmlPolicy, policy => policy
-        .Expire(TimeSpan.FromMinutes(1)).SetVaryByRouteValue("id").Tag(Keys.ArticleTag));
-    options.AddPolicy(Keys.ListApiPolicy, policy => policy
-        .Expire(TimeSpan.FromSeconds(30)).Tag(Keys.ArticleTag));
-    options.AddPolicy(Keys.DetailsApiPolicy, policy => policy
-        .Expire(TimeSpan.FromSeconds(30)).SetVaryByRouteValue("id").Tag(Keys.ArticleTag));
+    if (string.IsNullOrWhiteSpace(request.Email) ||
+        !MailAddress.TryCreate(request.Email, out var address) ||
+        address.Address != request.Email ||
+        !request.Email.Contains('.'))
+    {
+        return Results.BadRequest(new { error = "Укажите корректный email." });
+    }
+
+    List<Claim> claims =
+    [
+        new(ClaimTypes.Email, request.Email)
+    ];
+
+    var jwt = new JwtSecurityToken(
+        issuer: app.Configuration["JWT:Issuer"]!,
+        audience: app.Configuration["JWT:Audience"]!,
+        claims: claims,
+        expires: DateTime.UtcNow.AddMinutes(
+            int.Parse(app.Configuration["JWT:LifetimeMinutes"]!)),
+        signingCredentials: new SigningCredentials(
+            new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(app.Configuration["JWT:Key"]!)),
+            SecurityAlgorithms.HmacSha256)
+    );
+
+    var encodedJwt = new JwtSecurityTokenHandler().WriteToken(jwt);
+
+    return Results.Ok(new { token = encodedJwt });
+}).AllowAnonymous();
+
+app.MapGet("/api/auth/claims", [Authorize] (HttpContext context) =>
+{
+    var claims = context.User.Claims.Select(claim => new
+    {
+        type = claim.Type,
+        value = claim.Value
+    });
+
+    return Results.Ok(claims);
 });
 
-builder.Services.AddControllersWithViews();
+app.Run();
 
-await using var app = builder.Build();
-
-try
+public class TokenRequest
 {
-    using (var scope = app.Services.CreateScope())
-    {
-        var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        await context.Database.EnsureCreatedAsync();
-    }
-
-    app.UseStaticFiles();
-    app.UseRouting();
-    app.UseOutputCache();
-    app.MapGet("/", () => Results.Redirect("/articles"));
-    app.MapControllers();
-
-    if (checkCrud)
-    {
-        await ArticleCrudCheck.Run(app.Services);
-    }
-    else
-    {
-        await app.RunAsync();
-    }
-}
-finally
-{
-    if (checkCrud)
-    {
-        using var scope = app.Services.CreateScope();
-        var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        await context.Database.EnsureDeletedAsync();
-    }
+    public string? Email { get; set; }
 }

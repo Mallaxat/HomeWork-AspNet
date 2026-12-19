@@ -1,64 +1,38 @@
-
 @urlBase = http://localhost:5080
+@token = PASTE_TOKEN_FROM_RESPONSE_HERE
 
-### Получить все статьи (200)
-GET {{urlBase}}/api/articles
-Accept: application/json
-
-### Получить статью по ID (200)
-GET {{urlBase}}/api/articles/1
-Accept: application/json
-
-### Получить несуществующую статью (404)
-GET {{urlBase}}/api/articles/9999
-Accept: application/json
-
-### Создать статью (201)
-POST {{urlBase}}/api/articles
+### Получить токен — 200
+POST {{urlBase}}/api/auth/token
 Content-Type: application/json
 
 {
-  "title": "Первая статья",
-  "content": "Текст первой статьи",
-  "author": "тестовый автор"
+  "email": "student@example.com"
 }
 
-### Создать статью с ошибкой (400)
-POST {{urlBase}}/api/articles
+### Нет email — 400
+POST {{urlBase}}/api/auth/token
+Content-Type: application/json
+
+{}
+
+### Некорректный email — 400
+POST {{urlBase}}/api/auth/token
 Content-Type: application/json
 
 {
-  "title": "",
-  "content": "",
-  "author": ""
+  "email": "wrong-email"
 }
 
-### Обновить статью (204)
-PUT {{urlBase}}/api/articles/1
-Content-Type: application/json
-
-{
-  "title": "Обновлённая статья",
-  "content": "Новый текст статьи",
-  "author": "тестовый автор"
-}
-
-### Обновить несуществующую статью (404)
-PUT {{urlBase}}/api/articles/9999
-Content-Type: application/json
-
-{
-  "title": "Тест",
-  "content": "Тестовый текст",
-  "author": "тестовый автор"
-}
-
-### Удалить статью (204)
-DELETE {{urlBase}}/api/articles/1
-
-### Удалить несуществующую статью (404)
-DELETE {{urlBase}}/api/articles/9999
-
-### Проверить список после изменений (200)
-GET {{urlBase}}/api/articles
+### Получить claims с токеном — 200
+GET {{urlBase}}/api/auth/claims
 Accept: application/json
+Authorization: Bearer {{token}}
+
+### Получить claims без токена — 401
+GET {{urlBase}}/api/auth/claims
+Accept: application/json
+
+### Получить claims с неверным токеном — 401
+GET {{urlBase}}/api/auth/claims
+Accept: application/json
+Authorization: Bearer wrong.token.value
