@@ -1,0 +1,18 @@
+@model CookieHomeWork.Dto.LoginDto
+
+@{
+    ViewData["Title"] = "Вход";
+    var returnUrl = Context.Request.Query["ReturnUrl"].ToString();
+}
+
+<h1>Вход</h1>
+<p>Введите email, чтобы войти в учебное приложение.</p>
+
+<form asp-controller="Authentication" asp-action="Login" asp-route-returnUrl="@returnUrl" method="post">
+    <div>
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" type="email" />
+        <span asp-validation-for="Email" class="error"></span>
+    </div>
+    <button type="submit">Войти</button>
+</form>

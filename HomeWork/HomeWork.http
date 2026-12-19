@@ -1,38 +1,13 @@
 @urlBase = http://localhost:5080
-@token = PASTE_TOKEN_FROM_RESPONSE_HERE
 
-### Получить токен — 200
-POST {{urlBase}}/api/auth/token
-Content-Type: application/json
+### Вход (в браузере будет установлена cookie)
+POST {{urlBase}}/auth/login
+Content-Type: application/x-www-form-urlencoded
 
-{
-  "email": "student@example.com"
-}
+Email=student%40example.com
 
-### Нет email — 400
-POST {{urlBase}}/api/auth/token
-Content-Type: application/json
+### Защищённая страница (без cookie — перенаправление)
+GET {{urlBase}}/auth/claims
 
-{}
-
-### Некорректный email — 400
-POST {{urlBase}}/api/auth/token
-Content-Type: application/json
-
-{
-  "email": "wrong-email"
-}
-
-### Получить claims с токеном — 200
-GET {{urlBase}}/api/auth/claims
-Accept: application/json
-Authorization: Bearer {{token}}
-
-### Получить claims без токена — 401
-GET {{urlBase}}/api/auth/claims
-Accept: application/json
-
-### Получить claims с неверным токеном — 401
-GET {{urlBase}}/api/auth/claims
-Accept: application/json
-Authorization: Bearer wrong.token.value
+### Страница входа
+GET {{urlBase}}/auth/login

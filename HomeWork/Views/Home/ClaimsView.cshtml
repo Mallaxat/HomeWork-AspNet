@@ -1,0 +1,30 @@
+@model List<System.Security.Claims.Claim>
+
+@{
+    ViewData["Title"] = "Мои claims";
+}
+
+<h1>Мои claims</h1>
+<p>Вы вошли в приложение.</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Тип</th>
+            <th>Значение</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in Model)
+        {
+            <tr>
+                <td>@claim.Type</td>
+                <td>@claim.Value</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<form asp-controller="Authentication" asp-action="Logout" method="post">
+    <button type="submit">Выйти</button>
+</form>
