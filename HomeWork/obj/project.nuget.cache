@@ -1,17 +1,9 @@
 {
   "version": 2,
-  "dgSpecHash": "TKEUITFG2ns=",
+  "dgSpecHash": "lUJtEmUXbDU=",
   "success": true,
   "projectFilePath": "D:\\rider\\HomeWork\\HomeWork\\HomeWork.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Алина\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\10.0.1\\microsoft.aspnetcore.authentication.jwtbearer.10.0.1.nupkg.sha512",
-    "C:\\Users\\Алина\\.nuget\\packages\\microsoft.identitymodel.abstractions\\8.0.1\\microsoft.identitymodel.abstractions.8.0.1.nupkg.sha512",
-    "C:\\Users\\Алина\\.nuget\\packages\\microsoft.identitymodel.jsonwebtokens\\8.0.1\\microsoft.identitymodel.jsonwebtokens.8.0.1.nupkg.sha512",
-    "C:\\Users\\Алина\\.nuget\\packages\\microsoft.identitymodel.logging\\8.0.1\\microsoft.identitymodel.logging.8.0.1.nupkg.sha512",
-    "C:\\Users\\Алина\\.nuget\\packages\\microsoft.identitymodel.protocols\\8.0.1\\microsoft.identitymodel.protocols.8.0.1.nupkg.sha512",
-    "C:\\Users\\Алина\\.nuget\\packages\\microsoft.identitymodel.protocols.openidconnect\\8.0.1\\microsoft.identitymodel.protocols.openidconnect.8.0.1.nupkg.sha512",
-    "C:\\Users\\Алина\\.nuget\\packages\\microsoft.identitymodel.tokens\\8.0.1\\microsoft.identitymodel.tokens.8.0.1.nupkg.sha512",
-    "C:\\Users\\Алина\\.nuget\\packages\\system.identitymodel.tokens.jwt\\8.0.1\\system.identitymodel.tokens.jwt.8.0.1.nupkg.sha512",
     "C:\\Users\\Алина\\.nuget\\packages\\microsoft.netcore.app.ref\\10.0.16\\microsoft.netcore.app.ref.10.0.16.nupkg.sha512",
     "C:\\Users\\Алина\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\10.0.16\\microsoft.windowsdesktop.app.ref.10.0.16.nupkg.sha512",
     "C:\\Users\\Алина\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\10.0.16\\microsoft.aspnetcore.app.ref.10.0.16.nupkg.sha512",
