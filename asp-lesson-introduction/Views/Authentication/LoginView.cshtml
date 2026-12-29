@@ -1,0 +1,34 @@
+﻿@model asp_lesson_introduction.ViewModels.LoginViewModel
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewBag.Title = "Вход";
+    Layout = "_Layout";
+    
+    var returnUrl = Context.Request.Query["ReturnUrl"].ToString();
+}
+
+<form asp-controller="Authentication" asp-action="Login" asp-route-returnUrl="@returnUrl" method="post">
+    <div>
+        <input asp-for="Username" type="text" placeholder="Введите логин" />
+        <span asp-validation-for="Username"></span>
+    </div>
+    
+    <div>
+        <input asp-for="Password" type="password" value="@Model.Password" placeholder="Введите пароль" />
+        <span asp-validation-for="Password"></span>
+    </div>
+    
+    @if (Model.ErrorMessage is not null)
+    {
+        <div>
+            <p>@Model.ErrorMessage</p>
+        </div>
+    }
+    
+    <div>
+        <button type="submit">Войти</button>
+        <a asp-controller="Authentication" asp-action="RegisterPage">Зарегистрироваться</a>
+    </div>
+</form>

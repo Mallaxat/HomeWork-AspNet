@@ -1,0 +1,68 @@
+@urlBase = http://localhost:5080/api
+
+### auth
+
+### register
+POST {{urlBase}}/auth/register
+Content-Type: application/json
+Accept: application/json
+
+{
+  "Username": "Maxim",
+  "Password": "qwerty1234"
+}
+
+### login
+POST {{urlBase}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "Username": "admin",
+  "Password": "admin"
+}
+
+### books
+
+### list books
+GET {{urlBase}}/books
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjIiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwiZXhwIjoxNzk3NjE5MDMxLCJpc3MiOiJCb29rU2VydmljZSIsImF1ZCI6IkJvb2tTZXJ2aWNlQVBJIn0.uFa2WkgQxPFV6tQpyfv8JaMt6h8pltLkbRmp0HvXIZM
+
+### list author books
+GET {{urlBase}}/books?author=
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjIiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwiZXhwIjoxNzk3NjE5MDMxLCJpc3MiOiJCb29rU2VydmljZSIsImF1ZCI6IkJvb2tTZXJ2aWNlQVBJIn0.uFa2WkgQxPFV6tQpyfv8JaMt6h8pltLkbRmp0HvXIZM
+
+### get book details
+GET {{urlBase}}/books/1
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjIiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwiZXhwIjoxNzk3NjE5MDMxLCJpc3MiOiJCb29rU2VydmljZSIsImF1ZCI6IkJvb2tTZXJ2aWNlQVBJIn0.uFa2WkgQxPFV6tQpyfv8JaMt6h8pltLkbRmp0HvXIZM
+
+### create book
+POST {{urlBase}}/books/create
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NzYxOTMyNywiaXNzIjoiQm9va1NlcnZpY2UiLCJhdWQiOiJCb29rU2VydmljZUFQSSJ9.k54P1gS8dEbi9zyYGXXKMEDeBOcEujoy23yawm4Iqmw
+
+{
+  "Title": "Book1",
+  "Author": "Author1"
+}
+
+### edit book
+PUT {{urlBase}}/books/edit
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NzYxOTI1MywiaXNzIjoiQm9va1NlcnZpY2UiLCJhdWQiOiJCb29rU2VydmljZUFQSSJ9.mpwE-QLJ9sLMP0YyaEH6lKVJbFqw6vOIvnurZHCLLko
+
+{
+  "Id": 1,
+  "Title": "Book1",
+  "Author": "Author1"
+}
+
+### delete book
+DELETE {{urlBase}}/books/1/delete
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NzYxOTI1MywiaXNzIjoiQm9va1NlcnZpY2UiLCJhdWQiOiJCb29rU2VydmljZUFQSSJ9.mpwE-QLJ9sLMP0YyaEH6lKVJbFqw6vOIvnurZHCLLko

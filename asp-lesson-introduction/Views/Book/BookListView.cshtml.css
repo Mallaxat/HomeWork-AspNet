@@ -1,0 +1,163 @@
+/* Контейнер страницы */
+.books-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #f1f5f9;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+}
+
+/* Заголовок */
+.books-page h2 {
+    margin: 0 0 25px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* Форма поиска */
+.books-page ::deep .search-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.books-page ::deep .search-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.books-page ::deep .search-form input {
+    width: 280px;
+    max-width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    line-height: 18px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+.books-page ::deep .search-form input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Таблица */
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.books-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    font-size: 15px;
+}
+
+/* Шапка таблицы */
+.books-table thead {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+.books-table th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+}
+
+/* Ячейки таблицы */
+.books-table td {
+    padding: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.books-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.books-table tbody tr:hover {
+    background-color: #eff6ff;
+}
+
+/* Ссылка на книгу */
+.books-table ::deep .book-link {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.books-table ::deep .book-link:hover {
+    text-decoration: underline;
+}
+
+/* Контейнер кнопок действий */
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.actions form {
+    margin: 0;
+}
+
+/* Общий стиль кнопок */
+.books-page ::deep .book-btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: #ffffff;
+}
+
+/* Кнопка поиска */
+.btn-search {
+    background-color: #2563eb;
+}
+
+.btn-search:hover {
+    background-color: #1d4ed8;
+}
+
+/* Кнопка редактирования */
+.actions ::deep .btn-edit {
+    background-color: #2563eb;
+}
+
+.actions ::deep .btn-edit:hover {
+    background-color: #1d4ed8;
+    color: #ffffff;
+}
+
+/* Кнопка удаления */
+.btn-delete {
+    background-color: #dc2626;
+}
+
+.btn-delete:hover {
+    background-color: #b91c1c;
+}

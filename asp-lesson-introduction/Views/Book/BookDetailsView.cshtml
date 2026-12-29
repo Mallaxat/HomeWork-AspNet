@@ -1,0 +1,25 @@
+﻿@model asp_lesson_introduction.Dtos.BookDto
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Детальная информация о книге";
+}
+
+<main class="book-page">
+    <h1>Детальная информация о книге</h1>
+
+    <dl class="book-card book-details">
+        <div>
+            <dt>ID</dt>
+            <dd>@Model.Id</dd>
+        </div>
+        <div>
+            <dt>Название</dt>
+            <dd>@Model.Title</dd>
+        </div>
+        <div>
+            <dt>Автор</dt>
+            <dd>@Model.Author</dd>
+        </div>
+    </dl>
+</main>

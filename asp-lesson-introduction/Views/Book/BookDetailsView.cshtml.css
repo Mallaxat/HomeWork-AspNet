@@ -1,0 +1,40 @@
+.book-page {
+    max-width: 640px;
+    margin: clamp(16px, 5vw, 40px) auto;
+    padding: clamp(16px, 4vw, 30px);
+    border-radius: 12px;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+.book-page h1 {
+    margin: 0 0 25px;
+    font-size: clamp(24px, 4vw, 30px);
+}
+
+.book-page .book-card {
+    margin: 0;
+    padding: clamp(16px, 4vw, 24px);
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.book-details dt {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.book-details > div + div {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.book-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}

@@ -1,0 +1,85 @@
+.book-page {
+    max-width: 640px;
+    margin: clamp(16px, 5vw, 40px) auto;
+    padding: clamp(16px, 4vw, 30px);
+    border-radius: 12px;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+.book-page h1 {
+    margin: 0 0 25px;
+    font-size: clamp(24px, 4vw, 30px);
+}
+
+.book-page ::deep .book-card {
+    margin: 0;
+    padding: clamp(16px, 4vw, 24px);
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.book-page ::deep .book-form {
+    display: grid;
+    gap: 18px;
+}
+
+.book-page ::deep .book-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.book-page ::deep .book-form input:not([type="hidden"]) {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    color: inherit;
+    font: inherit;
+}
+
+.book-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.book-form-submit,
+.book-page ::deep .book-form-cancel {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font: 600 14px/20px Arial, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.book-form-submit {
+    background-color: #2563eb;
+    color: #fff;
+}
+
+.book-form-submit:hover {
+    background-color: #1d4ed8;
+}
+
+.book-page ::deep .book-form-cancel {
+    border-color: #cbd5e1;
+    background-color: #fff;
+    color: #1e293b;
+}
+
+.book-page ::deep .book-form-cancel:hover {
+    background-color: #eff6ff;
+}
+
+.book-page ::deep .book-form :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
