@@ -486,3 +486,6 @@ articles.db
 articles.db-shm
 articles.db-wal
 articles.db-journal
+
+# Local-only JWT signing key and demo credentials
+**/appsettings.Development.json

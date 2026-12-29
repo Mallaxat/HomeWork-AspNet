@@ -10,8 +10,8 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property.EntryPointFilePath = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
-build_property.RootNamespace = HomeWork
-build_property.RootNamespace = HomeWork
+build_property.RootNamespace = asp_lesson_introduction
+build_property.RootNamespace = asp_lesson_introduction
 build_property.ProjectDir = D:\rider\HomeWork\HomeWork\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
@@ -23,20 +23,24 @@ build_property._RazorSourceGeneratorDebug =
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[D:/rider/HomeWork/HomeWork/Views/Authentication/LoginView.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aGVudGljYXRpb25cTG9naW5WaWV3LmNzaHRtbA==
+[D:/rider/HomeWork/HomeWork/Views/Articles/ArticleCreateView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXJ0aWNsZXNcQXJ0aWNsZUNyZWF0ZVZpZXcuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/rider/HomeWork/HomeWork/Views/Home/ClaimsView.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxDbGFpbXNWaWV3LmNzaHRtbA==
+[D:/rider/HomeWork/HomeWork/Views/Articles/ArticleDetailsView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXJ0aWNsZXNcQXJ0aWNsZURldGFpbHNWaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/rider/HomeWork/HomeWork/Views/Articles/ArticleEditView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXJ0aWNsZXNcQXJ0aWNsZUVkaXRWaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/rider/HomeWork/HomeWork/Views/Articles/ArticleListView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXJ0aWNsZXNcQXJ0aWNsZUxpc3RWaWV3LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/rider/HomeWork/HomeWork/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
-build_metadata.AdditionalFiles.CssScope = 
-
-[D:/rider/HomeWork/HomeWork/Views/_ViewImports.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/rider/HomeWork/HomeWork/Views/_ViewStart.cshtml]
