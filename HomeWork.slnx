@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="HomeWork/HomeWork.csproj" />
   <Project Path="Articles.Tests/Articles.Tests.csproj" />
+  <Project Path="Articles.IntegrationTests/Articles.IntegrationTests.csproj" />
 </Solution>
