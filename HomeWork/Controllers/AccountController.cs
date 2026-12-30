@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using asp_lesson_introduction.Services;
 using asp_lesson_introduction.ViewModels;
 using Microsoft.AspNetCore.Authentication;
@@ -28,18 +27,12 @@ public class AccountController(AuthenticationService authenticationService) : Co
             return View("Login", model);
         }
 
-        if (!authenticationService.ValidateCredentials(model.Email, model.Password))
+        var principal = authenticationService.GenerateMvcAuthenticationPrincipal(model.Email, model.Password);
+        if (principal is null)
         {
             model.ErrorMessage = "Неверный email или пароль";
             return View("Login", model);
         }
-
-        List<Claim> claims =
-        [
-            new(ClaimTypes.Email, model.Email)
-        ];
-        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-        var principal = new ClaimsPrincipal(identity);
 
         await HttpContext.SignInAsync(
             CookieAuthenticationDefaults.AuthenticationScheme,
