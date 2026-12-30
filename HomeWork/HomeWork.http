@@ -1,0 +1,83 @@
+@urlBase = http://localhost:5080
+@token = PASTE_TOKEN_HERE
+
+### Получить JWT (200) — тестовые данные в appsettings.Development.json
+POST {{urlBase}}/api/auth/token
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "StudyPassword123!"
+}
+
+### Неправильный пароль (401)
+POST {{urlBase}}/api/auth/token
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "wrong"
+}
+
+### API без токена (401)
+GET {{urlBase}}/api/articles
+Accept: application/json
+
+### API с токеном (200)
+GET {{urlBase}}/api/articles
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Статья по ID с токеном (200 или 404)
+GET {{urlBase}}/api/articles/1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Создать статью с токеном (201)
+POST {{urlBase}}/api/articles
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Статья с JWT",
+  "content": "Текст статьи",
+  "author": "Автор"
+}
+
+### Изменить статью с токеном (204 или 404)
+PUT {{urlBase}}/api/articles/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Изменённая статья",
+  "content": "Новый текст",
+  "author": "Автор"
+}
+
+### Удалить статью с токеном (204 или 404)
+DELETE {{urlBase}}/api/articles/1
+Authorization: Bearer {{token}}
+
+### Изменённый токен (401)
+GET {{urlBase}}/api/articles
+Authorization: Bearer invalid.token.value
+
+### Удаление без токена (401)
+DELETE {{urlBase}}/api/articles/1
+
+### MVC без токена (200)
+GET {{urlBase}}/articles
+
+### Проверка истёкшего токена: поставьте JWT:LifetimeMinutes = 1,
+### получите токен, подождите более 1 минуты и повторите защищённый GET.
+
+### MVC без cookie -> 302 на /account/login
+GET {{urlBase}}/articles
+
+### Страница входа MVC (200)
+GET {{urlBase}}/account/login
+
+### API по-прежнему требует JWT (401 без Bearer), даже после входа в браузере
+GET {{urlBase}}/api/articles
+Accept: application/json

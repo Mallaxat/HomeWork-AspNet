@@ -1,0 +1,27 @@
+@model asp_lesson_introduction.ViewModels.LoginViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<section class="article-card login-card">
+    <h1>Вход</h1>
+    <form asp-controller="Account" asp-action="Login" method="post">
+        <div asp-validation-summary="ModelOnly" class="validation-error"></div>
+        <div class="form-group">
+            <label asp-for="Email">Email</label>
+            <input asp-for="Email" type="email" placeholder="Введите email" />
+            <span asp-validation-for="Email" class="validation-error"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Password">Пароль</label>
+            <input asp-for="Password" type="password" placeholder="Введите пароль" />
+            <span asp-validation-for="Password" class="validation-error"></span>
+        </div>
+        @if (Model.ErrorMessage is not null)
+        {
+            <p class="validation-error">@Model.ErrorMessage</p>
+        }
+        <button type="submit" class="btn btn-primary">Войти</button>
+    </form>
+</section>
